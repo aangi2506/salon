@@ -1,0 +1,21 @@
+*{
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+
+.calls{
+    border-radius: 20px;
+    height: 25px;
+    width: 100px;
+    margin-top: 5px;
+    border: 1px solid rgb(240, 131, 167);
+    color: white;
+    background-color:rgb(240, 131, 167);
+}
+
+.bgco{
+    height: 100vh;
+    background-color: rgb(250, 240, 242);
+}
+

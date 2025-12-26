@@ -1,0 +1,57 @@
+*{
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+
+.calls{
+    border-radius: 20px;
+    height: 25px;
+    width: 100px;
+    margin-top: 5px;
+    border: 1px solid rgb(240, 131, 167);
+    color: white;
+    background-color:rgb(240, 131, 167);
+}
+
+.bgco{
+    height: 100%;
+    background-color: rgb(250, 240, 242);
+}
+
+.checking{
+    height: 200px;
+    width: 800px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.found {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.but{
+    display: flex;
+    gap: 10px;
+}
+
+.help{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.hp{
+    gap: 20px;
+}
+
+@media only screen and (max-width:768px){
+    .checking{
+       width: 100%;
+    }
+}

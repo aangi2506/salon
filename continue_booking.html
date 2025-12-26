@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./continue_booking.css" />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="nav d-flex justify-content-around">
+        <div class="bella d-flex gap-2">
+          <a class="main text-decoration-none d-flex" href="./index.html"
+            ><img src="./B logo.png" alt="B" height="30px" class="mt-1" />
+            <p class="logo fs-5 text-dark fw-bold">Belle Salon</p></a
+          >
+        </div>
+        <div class="nav2 d-flex justify-content-between gap-2">
+          <a class="book text-dark mt-1 text-decoration-none"
+            ><i class="fa-solid fa-calendar" style="color: #000000"></i>Check
+            Booking</a
+          >
+          <button class="calls">Call Us</button>
+        </div>
+      </div>
+    </div>
+    <div class="container-fluid bgco">
+      <div class="selected container">
+        <h3>Book Your Appointment</h3>
+        <h6 class="prefe" style="color: rgb(155, 153, 153)">
+          Choose your prefered date and time
+        </h6>
+      </div>
+      <div class="container text-center">
+        <div class="row gap-5">
+          <div class="col-4 bg-white text-dark rounded">
+            <div class="p-3 fs-6 fw-bold">Appointment Details</div>
+            <br />
+            <h6>
+              <i class="fa-solid fa-clock"></i>Select Date
+              <input type="date" id="date" />
+            </h6>
+            <br />
+            <h6>
+              Phone No:
+              <input type="text" placeholder="Phone Number" id="phone" />
+            </h6>
+            <br />
+            <button
+              id="book"
+              style="
+                border: 1px solid grey;
+                border-radius: 5px;
+                background-color: rgb(196, 196, 196);
+                color: rgb(97, 96, 96);
+                font-weight: bold;
+              "
+            >
+              Confirm Booking
+            </button>
+          </div>
+          <div class="col-4 bg-white text-dark rounded">
+            <div class="p-3 fs-6 fw-bold w-50">Booking Summary</div>
+            <div id="output"></div>
+            <button
+              onclick="fetchdata()"
+              style="
+                border: 1px solid grey;
+                border-radius: 5px;
+                background-color: rgb(196, 196, 196);
+                color: rgb(97, 96, 96);
+                font-weight: bold;
+              "
+            >
+              shows details
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script>
+    const book = document.getElementById("book");
+
+    let selected = JSON.parse(localStorage.getItem("selectedServices")) || [];
+
+    book.addEventListener("click", () => {
+      const date = document.getElementById("date").value;
+      const phone = document.getElementById("phone").value;
+
+      if (!date || !phone) {
+        alert("Please insert date and phone");
+        return;
+      }
+
+      const updatebook = {
+        service: selected,
+        date: date,
+        phone: phone,
+        status: "Pending",
+      };
+
+      localStorage.setItem("booking", JSON.stringify(updatebook));
+      alert("Booking submitted !");
+    });
+
+    function fetchdata() {
+      const output = document.getElementById("output");
+
+      output.innerHTML = selected
+        .map((item) => {
+          return `
+                <div class="fetchData" style="width:100%; heigth:100px; border-radius:10px" data-id=${item.id}>
+                  <div class = "fetchs justify-content-between" style="display:flex; flex-direction:column  align-items:center;" >  
+                  <h1 style="font-size:medium; ;">${item.package}</h1>
+                    <h1 style="font-size:small; "> ${item.time}</h1>
+                  </div>
+                  <div class="fetchess" style="display:flex; flex-direction:column justify-content:space-between ; align-items:center;">
+                    <h1 style="font-size:small;">${item.price}</h1>
+                  </div>
+                </div>`;
+        })
+        .join("");
+
+      const totalPrice = selected.reduce(
+        (sum, item) => sum + (parseFloat(item.price.replace("$", "")) || 0),
+        0
+      );
+      const totalTime = selected.reduce(
+        (sum, item) => sum + (parseFloat(item.time) || 0),
+        0
+      );
+
+      output.innerHTML += `
+      <h5>Total Duration: ${totalTime} minutes</h5>
+      <h5>Total Amount: $${totalPrice}</h5>
+  `;
+    }
+  </script>
+</html>

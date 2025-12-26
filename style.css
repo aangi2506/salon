@@ -1,0 +1,86 @@
+*{
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+
+.call{
+    border-radius: 20px;
+    height: 25px;
+    width: 100px;
+    margin-top: 5px;
+    border: 1px solid rgb(228, 228, 228);
+    color: white;
+    background-color: rgba(240, 240, 240, 0.281);
+}
+
+.bg-img{
+    height: 150vh;
+    background-image: 
+  linear-gradient(to right, rgba(0, 0, 0, 0.363), rgba(0, 0, 0, 0.562)), 
+  url('./hairdresser-using-hair-curler-special-600nw-2556091411.webp');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+.dis{
+    color: white;
+    font-size: 60px;
+    display: flex;
+    justify-content: center;
+}
+
+.nat{
+    font-size: 60px;
+    color: rgb(245, 147, 196);
+    display: flex;
+    justify-content: center;
+}
+
+.makes{
+    width: 500px;
+    justify-items: center;
+    align-items: center;
+}
+.bg-text{
+    height: 70vh;
+}
+
+.btn-1{
+    background-color: rgba(255, 255, 255, 0.3); 
+    border-radius: 10px;
+    backdrop-filter: blur(10px); 
+}
+
+.gridd{
+    background-color: rgba(255, 255, 255, 0.3); 
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+
+@media only screen and (max-width:768px)
+{
+    .call{
+        
+        flex-direction: column;
+    }
+
+    .dis{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 30px;
+    }
+
+    .nat{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 30px;
+    }
+
+    .makes{
+        width: 300px;
+    }
+}

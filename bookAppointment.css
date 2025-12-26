@@ -1,0 +1,50 @@
+*{
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+
+.calls{
+    border-radius: 20px;
+    height: 25px;
+    width: 100px;
+    margin-top: 5px;
+    border: 1px solid rgb(240, 131, 167);
+    color: white;
+    background-color:rgb(240, 131, 167);
+}
+
+.bgco{
+    height: 100%;
+    background-color: rgb(250, 240, 242);
+}
+
+.books{
+    width: 500px;
+}
+ 
+.details{
+    display: flex;
+    gap: 10px;
+}
+.dura{
+    display: flex;
+    color: lightslategrey;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.makeup{
+    color: lightslategray;
+    font-size: small;
+}
+
+.makeups{
+    font-weight: bolder;
+}
+
+/* @media only screen and (max-width:768px){
+    .items{
+        display: flex;
+        flex-direction: column;
+    }
+} */
